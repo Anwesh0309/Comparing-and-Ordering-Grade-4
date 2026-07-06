@@ -1,0 +1,12 @@
+{
+  "name": "intellia-g4-comparing-ordering",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev":             "npm run dev             --prefix comparing-ordering-whole-numbers",
+    "build":           "npm run build           --prefix comparing-ordering-whole-numbers",
+    "preview":         "npm run preview         --prefix comparing-ordering-whole-numbers",
+    "generate-audio":  "npm run generate-audio  --prefix comparing-ordering-whole-numbers",
+    "install":         "npm install             --prefix comparing-ordering-whole-numbers"
+  }
+}
