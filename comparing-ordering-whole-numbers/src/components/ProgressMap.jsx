@@ -2,7 +2,7 @@ import React from 'react';
 
 const PHASE_ICONS = { wonder:'🔮', story:'📖', simulate:'✏️', play:'🎮', reflect:'📝' };
 const PHASE_NUMS  = { wonder:'01', story:'02', simulate:'03', play:'04', reflect:'05' };
-const PHASE_LABELS = { wonder:'Wonder', story:'Story', simulate:'Simulate', play:'Play', reflect:'Reflect' };
+const PHASE_LABELS = { wonder:'Wonder', story:'Story', simulate:'Simulate', play:'Practice', reflect:'Reflect' };
 
 export default function ProgressMap({ phases, currentPhase, phaseComplete, audioEnabled, onToggleAudio, onHome, onPhaseClick }) {
   const isIntro = currentPhase === 'intro';

@@ -6,7 +6,7 @@ export const BADGES = [
     description: 'Complete all 4 simulation stations',
     condition: (s) => s.simStationsComplete && s.simStationsComplete.every(Boolean) },
   { id: 'order_master', label: '🥇 Order Master',
-    description: 'Score 80%+ on Play phase',
+    description: 'Score 80%+ on Practice phase',
     condition: (s) => {
       const totalCorrect = s.worldScores.reduce((sum, ws) => sum + (ws || 0), 0);
       return totalCorrect >= 80;

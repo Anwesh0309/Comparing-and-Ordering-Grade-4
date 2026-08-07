@@ -46,7 +46,7 @@ export default function IntroScreen({ onBegin }) {
               { icon:'🔮', label:'Wonder', sub:'A number mystery!' },
               { icon:'📖', label:'Story',  sub:'See place value in action' },
               { icon:'✏️', label:'Simulate',sub:'4 Interactive labs' },
-              { icon:'🎮', label:'Play',   sub:'100 challenges' },
+              { icon:'🎮', label:'Practice', sub:'100 challenges' },
               { icon:'📝', label:'Reflect',sub:'What did you learn?' },
             ].map((item, i) => (
               <React.Fragment key={item.label}>

@@ -89,7 +89,7 @@ export default function SimulatePhase({ state, dispatch, onComplete }) {
               opacity: state.simStationsComplete[3] ? 1 : 0.5,
               cursor: state.simStationsComplete[3] ? 'pointer' : 'not-allowed',
             }}>
-            🎮 Go to Play Phase!
+            🎮 Go to Practice Phase!
           </button>
         ) : (
           <button className="btn-purple"

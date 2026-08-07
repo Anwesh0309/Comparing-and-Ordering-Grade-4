@@ -21,7 +21,7 @@ export default function WorldMap({ worldScores, currentWorld, onSelectWorld, onC
     <div style={{ maxWidth:760, width:'100%' }}>
       <div style={{ textAlign:'center', marginBottom:14 }}>
         <div style={{ fontFamily:"'Fredoka One',cursive", fontSize:24, color:'#fff' }}>
-          🎮 Play — Choose Your World!
+          🎮 Practice — Choose Your World!
         </div>
         <div style={{ fontSize:13, color:'rgba(255,255,255,0.6)', fontWeight:600 }}>
           Answer questions in each world. Earn stars and XP!
