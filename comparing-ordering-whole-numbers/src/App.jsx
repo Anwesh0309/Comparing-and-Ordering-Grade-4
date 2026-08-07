@@ -135,21 +135,19 @@ export default function App() {
   return (
     <div className="app-shell">
       <GhostNumbers />
-      {state.phase !== 'intro' && (
-        <ProgressMap
-          phases={phases}
-          currentPhase={state.phase}
-          phaseComplete={state.phaseComplete}
-          audioEnabled={state.audioEnabled}
-          onToggleAudio={toggleAudio}
-          onHome={() => dispatch({ type: 'RESET' })}
-          onPhaseClick={(p) => {
-            const idx = phases.indexOf(p);
-            const cur = phases.indexOf(state.phase);
-            if (idx <= cur || state.phaseComplete[phases[idx - 1]]) goTo(p);
-          }}
-        />
-      )}
+      <ProgressMap
+        phases={phases}
+        currentPhase={state.phase}
+        phaseComplete={state.phaseComplete}
+        audioEnabled={state.audioEnabled}
+        onToggleAudio={toggleAudio}
+        onHome={() => dispatch({ type: 'RESET' })}
+        onPhaseClick={(p) => {
+          const idx = phases.indexOf(p);
+          const cur = phases.indexOf(state.phase);
+          if (idx <= cur || state.phaseComplete[phases[idx - 1]]) goTo(p);
+        }}
+      />
       {renderPhase()}
     </div>
   );

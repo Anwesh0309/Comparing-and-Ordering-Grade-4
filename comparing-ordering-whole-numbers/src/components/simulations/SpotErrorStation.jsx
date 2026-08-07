@@ -44,34 +44,33 @@ export default function SpotErrorStation({ state, onComplete }) {
   };
 
   return (
-    <div>
-      <div style={{ marginBottom:10 }}>
-        <span style={{ fontFamily:"'Fredoka One',cursive", fontSize:17, color:'#f5a623' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <div style={{ textAlign: 'center', marginBottom: 2 }}>
+        <span style={{ fontFamily: "var(--font-head)", fontSize: 20, fontWeight: 900, color: '#ffd000' }}>
           🔍 Spot the Ordering Error ({solvedCount + 1}/3)
         </span>
-        <p style={{ fontSize:13, color:'rgba(255,255,255,0.65)', marginTop:3 }}>
-          This list should be in <strong style={{ color:'#f5a623' }}>{order}</strong> order.
-          Tap the number that is in the WRONG position!
+        <p style={{ fontSize: 14, color: '#ffffff', fontWeight: 800, marginTop: 3 }}>
+          <strong style={{ color: '#00f2fe' }}>INSTRUCTION:</strong> This sequence should be in <strong style={{ color: '#ffd000', textTransform: 'uppercase', fontSize: '1.1em' }}>{order}</strong> order. Tap the number in the WRONG position!
         </p>
       </div>
 
       {/* Sequence */}
-      <div style={{ display:'flex', flexDirection:'column', gap:8, marginBottom:16, maxWidth:320, margin:'0 auto 16px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 8, maxWidth: 360, margin: '0 auto' }}>
         {sequence.map((num, i) => {
           const isSelected = selected === i;
-          const isError = result === 'correct' && (i === errorIndex || i === errorIndex+1);
+          const isError = result === 'correct' && (i === errorIndex || i === errorIndex + 1);
           return (
             <button key={i}
               onClick={() => handleTap(i)}
               className={shake && isSelected ? 'animate-shake' : isError ? 'animate-bounceIn' : ''}
               style={{
-                padding:'12px 24px', borderRadius:14, fontFamily:"'Fredoka One',cursive",
-                fontSize:22, fontWeight:400, cursor:'pointer', transition:'all .2s',
-                border: '2px solid',
-                borderColor: isError ? '#22c55e' : isSelected && result==='wrong' ? '#ef4444' : 'rgba(255,255,255,0.15)',
-                background: isError ? 'rgba(34,197,94,0.2)' : isSelected && result==='wrong' ? 'rgba(239,68,68,0.15)' : 'rgba(255,255,255,0.05)',
-                color: isError ? '#22c55e' : isSelected && result==='wrong' ? '#ef4444' : '#fff',
-                textAlign:'center',
+                padding: '10px 20px', borderRadius: 14, fontFamily: "var(--font-head)",
+                fontSize: 24, fontWeight: 900, cursor: 'pointer', transition: 'all .2s',
+                border: '2.5px solid',
+                borderColor: isError ? '#22c55e' : isSelected && result === 'wrong' ? '#ef4444' : 'rgba(255,255,255,0.2)',
+                background: isError ? 'rgba(34,197,94,0.25)' : isSelected && result === 'wrong' ? 'rgba(239,68,68,0.25)' : 'rgba(255,255,255,0.08)',
+                color: isError ? '#22c55e' : isSelected && result === 'wrong' ? '#ef4444' : '#ffffff',
+                textAlign: 'center', boxShadow: isError ? '0 0 16px rgba(34,197,94,0.4)' : 'none'
               }}>
               {num.toLocaleString()}
               {isError && ' ← Error here!'}
@@ -81,18 +80,18 @@ export default function SpotErrorStation({ state, onComplete }) {
       </div>
 
       {result === 'correct' && (
-        <div style={{ textAlign:'center', color:'#22c55e', fontSize:15, fontWeight:800, marginBottom:10 }}>
-          ✅ You spotted it! Compare each number to its neighbour to find errors. 🎉
+        <div style={{ textAlign: 'center', color: '#22c55e', fontSize: 16, fontWeight: 900, marginBottom: 4 }}>
+          ✅ You spotted it! Compare adjacent numbers to spot sequence errors. 🎉
         </div>
       )}
       {result === 'wrong' && (
-        <div style={{ textAlign:'center', color:'#ef4444', fontSize:14, fontWeight:700, marginBottom:10 }}>
+        <div style={{ textAlign: 'center', color: '#ef4444', fontSize: 15, fontWeight: 900, marginBottom: 4 }}>
           Not quite — compare adjacent numbers more carefully! 🔍
         </div>
       )}
 
-      <div style={{ display:'flex', gap:10, justifyContent:'center' }}>
-        <button className="btn-ghost" onClick={newSeq}>🔄 New Sequence</button>
+      <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
+        <button className="btn-ghost" onClick={newSeq} style={{ fontWeight: 900, fontSize: 15, padding: '10px 20px' }}>🔄 New Sequence</button>
       </div>
     </div>
   );

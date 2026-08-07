@@ -6,7 +6,7 @@ export default function IntroScreen({ onBegin }) {
       <div className="intro-card animate-slideInUp">
         {/* Top Curriculum Pill */}
         <div className="curriculum-pill">
-          ✨ Intellia SG · Grade 4 Math
+          ✨ Intellia · Grade 4 Math
         </div>
 
         {/* Title */}

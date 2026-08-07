@@ -55,71 +55,91 @@ export default function PlaceValueStation({ state, onComplete }) {
   };
 
   return (
-    <div>
-      <div style={{ marginBottom:10 }}>
-        <span style={{ fontFamily:"'Fredoka One',cursive", fontSize:17, color:'#f5a623' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <div style={{ textAlign: 'center', marginBottom: 2 }}>
+        <span style={{ fontFamily: "var(--font-head)", fontSize: 20, fontWeight: 900, color: '#ffd000' }}>
           🔢 Place Value Chart Builder ({solvedCount + 1}/3)
         </span>
-        <p style={{ fontSize:13, color:'rgba(255,255,255,0.65)', marginTop:3 }}>
-          Use the steppers to build the target number in the chart!
+        <p style={{ fontSize: 14, color: '#ffffff', fontWeight: 800, marginTop: 4 }}>
+          <strong style={{ color: '#00f2fe' }}>INSTRUCTION:</strong> Use the steppers (+) and (−) to build the target number in the chart!
         </p>
       </div>
 
       {/* Target */}
-      <div style={{ textAlign:'center', marginBottom:16 }}>
-        <div style={{ fontSize:13, color:'rgba(255,255,255,0.5)', fontWeight:700 }}>Build this number:</div>
-        <div style={{ fontFamily:"'Fredoka One',cursive", fontSize:48, color:'#f5a623',
-          textShadow:'0 0 20px rgba(245,166,35,0.4)' }}>
+      <div style={{ textAlign: 'center', marginBottom: 8 }}>
+        <div style={{ fontSize: 13, color: '#ffd000', fontWeight: 900, textTransform: 'uppercase', letterSpacing: 1 }}>
+          TARGET NUMBER:
+        </div>
+        <div className="edu-number" style={{
+          fontSize: 52, color: '#ffd000',
+          textShadow: '0 0 24px rgba(255,208,0,0.5)',
+          lineHeight: 1
+        }}>
           {target.toLocaleString()}
         </div>
       </div>
 
       {/* Chart */}
-      <div style={{ display:'flex', gap:6, justifyContent:'center', marginBottom:16, flexWrap:'wrap' }}>
-        {KEYS.map((key,i) => (
+      <div style={{ display: 'flex', gap: 8, justifyContent: 'center', marginBottom: 8 }}>
+        {KEYS.map((key, i) => (
           <div key={key} style={{
-            display:'flex', flexDirection:'column', alignItems:'center', gap:6,
-            background: cols[key]===digits[i] ? 'rgba(34,197,94,0.12)' : 'rgba(255,255,255,0.05)',
-            border: `2px solid ${cols[key]===digits[i] ? '#22c55e' : 'rgba(255,255,255,0.12)'}`,
-            borderRadius:12, padding:'10px 12px', minWidth:70, transition:'all .3s',
+            display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4,
+            background: cols[key] === digits[i] ? 'rgba(34,197,94,0.22)' : 'rgba(255,255,255,0.07)',
+            border: `2.5px solid ${cols[key] === digits[i] ? '#22c55e' : 'rgba(255,255,255,0.2)'}`,
+            borderRadius: 14, padding: '8px 10px', minWidth: 72, transition: 'all .3s',
+            boxShadow: cols[key] === digits[i] ? '0 0 16px rgba(34,197,94,0.35)' : 'none',
           }}>
-            <span style={{ fontSize:10, fontWeight:800, color:'rgba(255,255,255,0.55)', textAlign:'center' }}>{LABELS[i]}</span>
-            <span style={{ fontFamily:"'Fredoka One',cursive", fontSize:36, fontWeight:400,
-              color: cols[key]===digits[i] ? '#22c55e' : '#fff' }}>{cols[key]}</span>
-            <div style={{ display:'flex', gap:4 }}>
-              <button onClick={() => setCols(c=>({...c,[key]:Math.min(9,c[key]+1)}))}
-                style={{ width:28,height:28,borderRadius:6,border:'none',background:'rgba(245,166,35,0.3)',
-                  color:'#f5a623',fontSize:16,fontWeight:900,cursor:'pointer' }}>+</button>
-              <button onClick={() => setCols(c=>({...c,[key]:Math.max(0,c[key]-1)}))}
-                style={{ width:28,height:28,borderRadius:6,border:'none',background:'rgba(255,255,255,0.08)',
-                  color:'#fff',fontSize:16,fontWeight:900,cursor:'pointer' }}>−</button>
+            <span style={{ fontSize: 11, fontWeight: 900, color: '#ffd000', textAlign: 'center', textTransform: 'uppercase' }}>
+              {LABELS[i]}
+            </span>
+            <span className="edu-number" style={{
+              fontSize: 38, fontWeight: 900,
+              color: cols[key] === digits[i] ? '#22c55e' : '#ffffff'
+            }}>{cols[key]}</span>
+            <div style={{ display: 'flex', gap: 4 }}>
+              <button onClick={() => setCols(c => ({ ...c, [key]: Math.min(9, c[key] + 1) }))}
+                style={{
+                  width: 30, height: 30, borderRadius: 8, border: 'none', background: '#ffd000',
+                  color: '#0f0a2e', fontSize: 18, fontWeight: 900, cursor: 'pointer'
+                }}>+</button>
+              <button onClick={() => setCols(c => ({ ...c, [key]: Math.max(0, c[key] - 1) }))}
+                style={{
+                  width: 30, height: 30, borderRadius: 8, border: 'none', background: 'rgba(255,255,255,0.18)',
+                  color: '#fff', fontSize: 18, fontWeight: 900, cursor: 'pointer'
+                }}>−</button>
             </div>
           </div>
         ))}
       </div>
 
       {/* Live readout */}
-      <div style={{ textAlign:'center', marginBottom:12 }}>
-        <span style={{ fontSize:13, color:'rgba(255,255,255,0.5)' }}>Your number: </span>
-        <span style={{ fontFamily:"'Fredoka One',cursive", fontSize:28,
-          color: built===target ? '#22c55e' : '#fff' }}>{built.toLocaleString()}</span>
-        {built > 0 && <div style={{ fontSize:12, color:'rgba(255,255,255,0.4)', marginTop:4 }}>{numToWords(built)}</div>}
+      <div style={{ textAlign: 'center', marginBottom: 8 }}>
+        <span style={{ fontSize: 15, color: '#ffffff', fontWeight: 800 }}>YOUR NUMBER: </span>
+        <span className="edu-number" style={{
+          fontSize: 32, fontWeight: 900,
+          color: built === target ? '#22c55e' : '#ffd000'
+        }}>{built.toLocaleString()}</span>
+        {built > 0 && <div style={{ fontSize: 13, color: '#c4b5fd', fontWeight: 800, marginTop: 2 }}>{numToWords(built)}</div>}
       </div>
 
       {checked && !success && (
-        <div style={{ textAlign:'center', color:'#ef4444', fontSize:14, fontWeight:700, marginBottom:8 }}>
-          Not quite! Check each column again. 🔍
+        <div style={{ textAlign: 'center', color: '#ef4444', fontSize: 15, fontWeight: 900, marginBottom: 4 }}>
+          Not quite! Check each place value column again. 🔍
         </div>
       )}
       {success && (
-        <div style={{ textAlign:'center', color:'#22c55e', fontSize:16, fontWeight:800, marginBottom:8 }}>
-          ✅ Perfect! {target.toLocaleString()} is correct! 🎉
+        <div style={{ textAlign: 'center', color: '#22c55e', fontSize: 17, fontWeight: 900, marginBottom: 4 }}>
+          ✅ Perfect! {target.toLocaleString()} is built correctly! 🎉
         </div>
       )}
 
-      <div style={{ display:'flex', gap:10, justifyContent:'center' }}>
-        <button className="btn-gold" onClick={handleCheck} disabled={success}>✓ Check My Number</button>
-        <button className="btn-ghost" onClick={newNumber}>🔄 New Number</button>
+      <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
+        <button className="btn-gold" onClick={handleCheck} disabled={success} style={{ fontWeight: 900, fontSize: 17, padding: '12px 28px' }}>
+          ✓ Check My Number
+        </button>
+        <button className="btn-ghost" onClick={newNumber} style={{ fontWeight: 900, fontSize: 15, padding: '10px 20px' }}>
+          🔄 New Number
+        </button>
       </div>
     </div>
   );
